@@ -10,6 +10,7 @@ from __future__ import annotations
 import ctypes
 import json
 import math
+import os
 from pathlib import Path
 
 import numpy as np
@@ -18,7 +19,19 @@ from scipy.optimize import brentq
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-DLL_PATH = HERE / "raytracer3d_v2_traversal.dll"
+
+
+def _find_shared_lib(stem: str) -> Path:
+    if os.name == "nt":
+        return HERE / f"{stem}.dll"
+    for ext in (".so", ".dylib"):
+        cand = HERE / f"{stem}{ext}"
+        if cand.is_file():
+            return cand
+    return HERE / f"{stem}.so"
+
+
+DLL_PATH = _find_shared_lib("raytracer3d_v2_traversal")
 
 
 def kerr_lam_eta(r: float, a: float) -> tuple[float, float]:

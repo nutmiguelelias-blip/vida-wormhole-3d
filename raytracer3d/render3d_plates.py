@@ -4,6 +4,7 @@ from __future__ import annotations
 import ctypes
 import json
 import math
+import os
 import time
 from pathlib import Path
 
@@ -12,7 +13,19 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-DLL_PATH = HERE / "raytracer3d_wormhole.dll"
+
+
+def _find_shared_lib(stem: str) -> Path:
+    if os.name == "nt":
+        return HERE / f"{stem}.dll"
+    for ext in (".so", ".dylib"):
+        cand = HERE / f"{stem}{ext}"
+        if cand.is_file():
+            return cand
+    return HERE / f"{stem}.so"
+
+
+DLL_PATH = _find_shared_lib("raytracer3d_wormhole")
 
 
 class RenderParams(ctypes.Structure):
