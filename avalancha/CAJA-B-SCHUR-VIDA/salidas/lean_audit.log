@@ -1,0 +1,33 @@
+# Auditoría Lean 4.36.0 — HorizonSchurVida.lean
+# fecha: 2026-12-19T07:08:14-06:00
+# comando: LEAN_PATH=build lean.exe HorizonSchurVida.lean
+# exit_code=0
+# sha256 HorizonSchurVida.lean: 6242f1887da22f2a7006ebb25d7a4664dd0c35ce7b84bb6da898027f308a9f6c
+# teoremas públicos: 21
+# #print axioms: 21
+# tokens prohibidos fuera de comentarios (sed elimina comentarios /- -/ y --):
+#   ninguno
+# axiomas fuera de {propext, Classical.choice, Quot.sound}:
+#   ninguno
+# ---- salida de lean ----
+'HorizonSchurVida.diary_no_injective_recovery' depends on axioms: [propext, Quot.sound]
+'HorizonSchurVida.diary_token_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonSchurVida.diary_token_sufficient' depends on axioms: [propext, Quot.sound]
+'HorizonSchurVida.diary_token_examples' depends on axioms: [propext, Quot.sound]
+'HorizonSchurVida.diary_five_needs_one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonSchurVida.block_readout_needs_one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonSchurVida.scrambler_73_36_bijective' depends on axioms: [propext, Quot.sound]
+'HorizonSchurVida.scrambler_incompressible' depends on axioms: [propext, Quot.sound]
+'HorizonSchurVida.scrambler_vs_trace_purity' depends on axioms: [propext, Quot.sound]
+'HorizonSchurVida.mode_le' depends on axioms: [propext, Quot.sound]
+'HorizonSchurVida.mode_eq_iff' depends on axioms: [propext, Quot.sound]
+'HorizonSchurVida.detSchur_pos' depends on axioms: [propext]
+'HorizonSchurVida.gaussian_modes_schur_le' depends on axioms: [propext, Quot.sound]
+'HorizonSchurVida.gaussian_modes_eq_of_uncoupled' depends on axioms: [propext, Quot.sound]
+'HorizonSchurVida.gaussian_modes_strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonSchurVida.gaussian_three_modes_example' does not depend on any axioms
+'HorizonSchurVida.prudent_no_universal_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonSchurVida.prudent_abstain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonSchurVida.fin4_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonSchurVida.astro_ambiguity_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonSchurVida.other_side_no_signaling' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,33 @@
+# Compiled binaries & shared libraries
+*.dll
+*.so
+*.dylib
+*.exe
+*.obj
+*.o
+
+# Lean 4 build artifacts
+*.olean
+*.ilean
+*.trace
+.lake/
+
+# Large media, raw datasets & envelopes
+*.mp4
+*.flac
+*.wav
+*.npz
+*.zip
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+build/
+.venv/
+venv/
+
+# Local locks, logs & OS metadata
+en-uso
+_ffmpeg_stderr.log
+.DS_Store
+Thumbs.db

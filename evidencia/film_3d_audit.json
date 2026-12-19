@@ -1,0 +1,23 @@
+{
+  "mp4_path": "D:\\antigravity-trabajo\\agujero-negro-wormhole-lean-20261219\\video3d\\M87-Wormhole-3D-Protocolo-Fe.mp4",
+  "srt_path": "D:\\antigravity-trabajo\\agujero-negro-wormhole-lean-20261219\\video3d\\M87-Wormhole-3D-Protocolo-Fe.es.srt",
+  "resolution": "1920x1080",
+  "fps": 24,
+  "duration_s": 114.0,
+  "total_frames": 2736,
+  "size_bytes": 33393692,
+  "size_mb": 31.847,
+  "under_50mb_x_limit": true,
+  "max_text_overflow_px": 0,
+  "auto_shrink_adjustments": 0,
+  "zamo_throat_check": {
+    "H_err_t0": 5.551115123125783e-17,
+    "H_err_max": 2.681188604469753e-14,
+    "ell_end": -28.275000391442713
+  },
+  "native_raytraced_3d_frames": 1180,
+  "interpolated_or_blended_3d_frames": 0,
+  "raytrace_total_seconds": 462.51,
+  "encode_pipe_total_seconds": 698.47,
+  "srt_entries_count": 15
+}

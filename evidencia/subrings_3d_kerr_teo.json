@@ -1,0 +1,666 @@
+{
+  "exp_neg_pi_reference": 0.04321391826377226,
+  "zamo_throat_audit": {
+    "H_err_at_throat_t0": 5.551115123125783e-17,
+    "H_err_max_crossing": 2.681188604469753e-14,
+    "ell_after_crossing": -28.275000391442713
+  },
+  "kerr_3d_shadow_by_inclination": {
+    "17.0deg": {
+      "inc_deg": 17.0,
+      "alpha_pro": -4.222449658998439,
+      "alpha_retro": 5.505374543292373,
+      "D_horiz": 9.727824202290812,
+      "D_horiz_delta_pct_vs_6sqrt3": -6.393967969634062,
+      "D_vert_max": 9.83377852650372,
+      "D_vert_max_delta_pct_vs_6sqrt3": -5.374422009531942,
+      "D_vert_at_centroid": 9.833736697339692,
+      "centroid_alpha": 0.6414624421469668,
+      "r_orbit_pro_edge": 2.0821607290098756,
+      "r_orbit_retro_edge": 2.936404302620855,
+      "r_orbit_polar_top": 2.561293655906071,
+      "r_orbit_polar_centroid": 2.5625545320294822,
+      "gamma_pro_edge": 2.3639294785778566,
+      "gamma_retro_edge": 2.764832676921325,
+      "gamma_polar_centroid": 2.593667025982769,
+      "exp_neg_gamma_pro": 0.09404992896004034,
+      "exp_neg_gamma_retro": 0.06298663758446144,
+      "exp_neg_gamma_polar": 0.07474544343334466,
+      "ray3d_D_horiz": 9.729876388461316,
+      "ray3d_D_vert_at_centroid": 9.831491039175397,
+      "ray3d_vs_bardeen_horiz_diff": 0.0020521861705038447,
+      "ray3d_vs_bardeen_vert_diff": 0.0022456581642948947
+    },
+    "55.0deg": {
+      "inc_deg": 55.0,
+      "alpha_pro": -3.0058445071308904,
+      "alpha_retro": 6.552712763198531,
+      "D_horiz": 9.558557270329421,
+      "D_horiz_delta_pct_vs_6sqrt3": -8.022739781847566,
+      "D_vert_max": 10.21499639539959,
+      "D_vert_max_delta_pct_vs_6sqrt3": -1.706151355749841,
+      "D_vert_at_centroid": 10.208330120251203,
+      "centroid_alpha": 1.7734341280338202,
+      "r_orbit_pro_edge": 1.509092530919558,
+      "r_orbit_retro_edge": 3.692299538605774,
+      "r_orbit_polar_top": 2.8632734874630152,
+      "r_orbit_polar_centroid": 2.898578018918524,
+      "gamma_pro_edge": 2.619874936065724,
+      "gamma_retro_edge": 3.0573586004573183,
+      "gamma_polar_centroid": 2.748317679372834,
+      "exp_neg_gamma_pro": 0.07281196840926543,
+      "exp_neg_gamma_retro": 0.047011708068337384,
+      "exp_neg_gamma_polar": 0.06403549888142006,
+      "ray3d_D_horiz": 9.561409826345281,
+      "ray3d_D_vert_at_centroid": 10.206177102067805,
+      "ray3d_vs_bardeen_horiz_diff": 0.002852556015859875,
+      "ray3d_vs_bardeen_vert_diff": 0.002153018183397748
+    },
+    "76.0deg": {
+      "inc_deg": 76.0,
+      "alpha_pro": -2.6974987576519,
+      "alpha_retro": 6.842693185528923,
+      "D_horiz": 9.540191943180822,
+      "D_horiz_delta_pct_vs_6sqrt3": -8.199460224730892,
+      "D_vert_max": 10.362171732734726,
+      "D_vert_max_delta_pct_vs_6sqrt3": -0.2899560119412503,
+      "D_vert_at_centroid": 10.350034964878882,
+      "centroid_alpha": 2.0725972139385114,
+      "r_orbit_pro_edge": 1.4359617157617177,
+      "r_orbit_retro_edge": 3.904757165400534,
+      "r_orbit_polar_top": 2.9767523385700088,
+      "r_orbit_polar_centroid": 3.030339573814978,
+      "gamma_pro_edge": 3.040386090920887,
+      "gamma_retro_edge": 3.1282150887044553,
+      "gamma_polar_centroid": 2.8050296812111974,
+      "exp_neg_gamma_pro": 0.04781642444248681,
+      "exp_neg_gamma_retro": 0.04379589932478349,
+      "exp_neg_gamma_polar": 0.06050497528497854,
+      "ray3d_D_horiz": 9.540029820063898,
+      "ray3d_D_vert_at_centroid": 10.348004832803262,
+      "ray3d_vs_bardeen_horiz_diff": 0.00016212311692420656,
+      "ray3d_vs_bardeen_vert_diff": 0.0020301320756193064
+    },
+    "89.5deg": {
+      "inc_deg": 89.5,
+      "alpha_pro": -2.640175404887042,
+      "alpha_retro": 6.895931684771385,
+      "D_horiz": 9.536107089658428,
+      "D_horiz_delta_pct_vs_6sqrt3": -8.23876674607681,
+      "D_vert_max": 10.392265949258935,
+      "D_vert_max_delta_pct_vs_6sqrt3": -0.0003742784195459592,
+      "D_vert_at_centroid": 10.379086304583709,
+      "centroid_alpha": 2.1278781399421716,
+      "r_orbit_pro_edge": 1.4258747067744293,
+      "r_orbit_retro_edge": 3.9457356394113927,
+      "r_orbit_polar_top": 3.000078546853113,
+      "r_orbit_polar_centroid": 3.0568179724066096,
+      "gamma_pro_edge": 3.1351903991522745,
+      "gamma_retro_edge": 3.1413911345950987,
+      "gamma_polar_centroid": 2.8161512316826527,
+      "exp_neg_gamma_pro": 0.043491472301472454,
+      "exp_neg_gamma_retro": 0.043222627566653085,
+      "exp_neg_gamma_polar": 0.059835794211620955,
+      "ray3d_D_horiz": 9.539426905933365,
+      "ray3d_D_vert_at_centroid": 10.377056670069415,
+      "ray3d_vs_bardeen_horiz_diff": 0.0033198162749368265,
+      "ray3d_vs_bardeen_vert_diff": 0.002029634514293832
+    }
+  },
+  "kerr_3d_subrings_inc76": [
+    {
+      "inc_deg": 76.0,
+      "psi_deg": 180.0,
+      "direction": "progrado (-alpha)",
+      "rho_crit": 4.7699559387712185,
+      "reflected_eps": [
+        {
+          "n_crossings": 2,
+          "eps": 0.25906641332879937
+        },
+        {
+          "n_crossings": 3,
+          "eps": 0.011110787844440204
+        },
+        {
+          "n_crossings": 4,
+          "eps": 0.0005298900335638719
+        }
+      ],
+      "reflected_ratios": [
+        {
+          "transition": "n=2->3",
+          "ratio": 0.04288779738629694
+        },
+        {
+          "transition": "n=3->4",
+          "ratio": 0.04769149055699294
+        }
+      ]
+    },
+    {
+      "inc_deg": 76.0,
+      "psi_deg": 90.0,
+      "direction": "polar norte (+beta)",
+      "rho_crit": 5.174002416401633,
+      "reflected_eps": [
+        {
+          "n_crossings": 2,
+          "eps": 0.04884017710946281
+        },
+        {
+          "n_crossings": 3,
+          "eps": 0.002653389460918139
+        },
+        {
+          "n_crossings": 4,
+          "eps": 0.00015908898079185018
+        }
+      ],
+      "reflected_ratios": [
+        {
+          "transition": "n=2->3",
+          "ratio": 0.05432800652977246
+        },
+        {
+          "transition": "n=3->4",
+          "ratio": 0.05995689028507764
+        }
+      ]
+    },
+    {
+      "inc_deg": 76.0,
+      "psi_deg": 0.0,
+      "direction": "retrogrado (+alpha)",
+      "rho_crit": 4.770073881292635,
+      "reflected_eps": [
+        {
+          "n_crossings": 2,
+          "eps": 0.2045886019586373
+        },
+        {
+          "n_crossings": 3,
+          "eps": 0.006829570361146178
+        },
+        {
+          "n_crossings": 4,
+          "eps": 0.0002944412426905887
+        }
+      ],
+      "reflected_ratios": [
+        {
+          "transition": "n=2->3",
+          "ratio": 0.03338196896485439
+        },
+        {
+          "transition": "n=3->4",
+          "ratio": 0.04311270359928964
+        }
+      ]
+    }
+  ],
+  "teo_3d_spinning_subrings": [
+    {
+      "inc_deg": 17.0,
+      "psi_deg": 180.0,
+      "direction": "progrado (-alpha)",
+      "shadow_centroid_alpha": 0.19264465145732457,
+      "rho_crit": 5.203284833961428,
+      "reflected_eps": [
+        {
+          "n_crossings": 2,
+          "eps": 0.07318699476642752
+        },
+        {
+          "n_crossings": 3,
+          "eps": 0.0021566804878050414
+        },
+        {
+          "n_crossings": 4,
+          "eps": 7.781428219633409e-05
+        },
+        {
+          "n_crossings": 5,
+          "eps": 2.8358218008803945e-06
+        }
+      ],
+      "transmitted_eps": [
+        {
+          "n_crossings": 2,
+          "eps": 0.04943076176562871
+        },
+        {
+          "n_crossings": 3,
+          "eps": 0.0021098365393003886
+        },
+        {
+          "n_crossings": 4,
+          "eps": 7.772914112679623e-05
+        },
+        {
+          "n_crossings": 5,
+          "eps": 2.8356781998678026e-06
+        }
+      ],
+      "reflected_ratios": [
+        {
+          "transition": "n=2->3",
+          "ratio": 0.0294680837037779,
+          "diff_vs_exp_neg_pi_pct": -31.808813253386404
+        },
+        {
+          "transition": "n=3->4",
+          "ratio": 0.0360805796854635,
+          "diff_vs_exp_neg_pi_pct": -16.507039548618962
+        },
+        {
+          "transition": "n=4->5",
+          "ratio": 0.036443461545083725,
+          "diff_vs_exp_neg_pi_pct": -15.667305791070662
+        }
+      ],
+      "transmitted_ratios": [
+        {
+          "transition": "n=2->3",
+          "ratio": 0.04268266285888895,
+          "diff_vs_exp_neg_pi_pct": -1.2293618033907383
+        },
+        {
+          "transition": "n=3->4",
+          "ratio": 0.036841309589116716,
+          "diff_vs_exp_neg_pi_pct": -14.746657860918678
+        },
+        {
+          "transition": "n=4->5",
+          "ratio": 0.03648153264992446,
+          "diff_vs_exp_neg_pi_pct": -15.579206617539686
+        }
+      ]
+    },
+    {
+      "inc_deg": 17.0,
+      "psi_deg": 90.0,
+      "direction": "polar norte (+beta)",
+      "shadow_centroid_alpha": 0.19264465145732457,
+      "rho_crit": 5.199717405070807,
+      "reflected_eps": [
+        {
+          "n_crossings": 2,
+          "eps": 0.06377727833219543
+        },
+        {
+          "n_crossings": 3,
+          "eps": 0.002339199100003358
+        },
+        {
+          "n_crossings": 4,
+          "eps": 0.00010073227007582226
+        },
+        {
+          "n_crossings": 5,
+          "eps": 4.378728211853493e-06
+        }
+      ],
+      "transmitted_eps": [
+        {
+          "n_crossings": 2,
+          "eps": 0.04613963608311655
+        },
+        {
+          "n_crossings": 3,
+          "eps": 0.002290612341584389
+        },
+        {
+          "n_crossings": 4,
+          "eps": 0.00010060872438385864
+        },
+        {
+          "n_crossings": 5,
+          "eps": 4.3784351513640925e-06
+        }
+      ],
+      "reflected_ratios": [
+        {
+          "transition": "n=2->3",
+          "ratio": 0.03667762502845008,
+          "diff_vs_exp_neg_pi_pct": -15.125435271630483
+        },
+        {
+          "transition": "n=3->4",
+          "ratio": 0.04306271752399257,
+          "diff_vs_exp_neg_pi_pct": -0.34988898450905026
+        },
+        {
+          "transition": "n=4->5",
+          "ratio": 0.04346897184544315,
+          "diff_vs_exp_neg_pi_pct": 0.59021165383355
+        }
+      ],
+      "transmitted_ratios": [
+        {
+          "transition": "n=2->3",
+          "ratio": 0.04964521907927599,
+          "diff_vs_exp_neg_pi_pct": 14.882475540051466
+        },
+        {
+          "transition": "n=3->4",
+          "ratio": 0.043922196068440285,
+          "diff_vs_exp_neg_pi_pct": 1.6390038976442423
+        },
+        {
+          "transition": "n=4->5",
+          "ratio": 0.043519438082315606,
+          "diff_vs_exp_neg_pi_pct": 0.7069940214134096
+        }
+      ]
+    },
+    {
+      "inc_deg": 17.0,
+      "psi_deg": 0.0,
+      "direction": "retrogrado (+alpha)",
+      "shadow_centroid_alpha": 0.19264465145732457,
+      "rho_crit": 5.20328483396143,
+      "reflected_eps": [
+        {
+          "n_crossings": 2,
+          "eps": 0.11045900178520797
+        },
+        {
+          "n_crossings": 3,
+          "eps": 0.004511443706565485
+        },
+        {
+          "n_crossings": 4,
+          "eps": 0.00022975850811268546
+        },
+        {
+          "n_crossings": 5,
+          "eps": 1.1869731814464745e-05
+        }
+      ],
+      "transmitted_eps": [
+        {
+          "n_crossings": 2,
+          "eps": 0.07143592694614843
+        },
+        {
+          "n_crossings": 3,
+          "eps": 0.00436710521496566
+        },
+        {
+          "n_crossings": 4,
+          "eps": 0.00022924468959374916
+        },
+        {
+          "n_crossings": 5,
+          "eps": 1.1868015452503337e-05
+        }
+      ],
+      "reflected_ratios": [
+        {
+          "transition": "n=2->3",
+          "ratio": 0.04084269850037366,
+          "diff_vs_exp_neg_pi_pct": -5.487166770957841
+        },
+        {
+          "transition": "n=3->4",
+          "ratio": 0.05092793417289433,
+          "diff_vs_exp_neg_pi_pct": 17.85076711173632
+        },
+        {
+          "transition": "n=4->5",
+          "ratio": 0.05166177266716588,
+          "diff_vs_exp_neg_pi_pct": 19.548920215540267
+        }
+      ],
+      "transmitted_ratios": [
+        {
+          "transition": "n=2->3",
+          "ratio": 0.06113317768323742,
+          "diff_vs_exp_neg_pi_pct": 41.4664074432878
+        },
+        {
+          "transition": "n=3->4",
+          "ratio": 0.0524935119053576,
+          "diff_vs_exp_neg_pi_pct": 21.473622421701922
+        },
+        {
+          "transition": "n=4->5",
+          "ratio": 0.05177007796139128,
+          "diff_vs_exp_neg_pi_pct": 19.799546167957537
+        }
+      ]
+    },
+    {
+      "inc_deg": 76.0,
+      "psi_deg": 180.0,
+      "direction": "progrado (-alpha)",
+      "shadow_centroid_alpha": 0.6482412117292791,
+      "rho_crit": 5.275802237407866,
+      "reflected_eps": [
+        {
+          "n_crossings": 2,
+          "eps": 0.04350227974670044
+        },
+        {
+          "n_crossings": 3,
+          "eps": 0.0009301026798677924
+        },
+        {
+          "n_crossings": 4,
+          "eps": 2.342760779498594e-05
+        }
+      ],
+      "transmitted_eps": [
+        {
+          "n_crossings": 1,
+          "eps": 0.4254435528071816
+        },
+        {
+          "n_crossings": 2,
+          "eps": 0.031742567593476344
+        },
+        {
+          "n_crossings": 3,
+          "eps": 0.0009184779692813019
+        },
+        {
+          "n_crossings": 4,
+          "eps": 2.3417319438379295e-05
+        }
+      ],
+      "reflected_ratios": [
+        {
+          "transition": "n=2->3",
+          "ratio": 0.021380550290317574,
+          "diff_vs_exp_neg_pi_pct": -50.52392574120815
+        },
+        {
+          "transition": "n=3->4",
+          "ratio": 0.025188195133806098,
+          "diff_vs_exp_neg_pi_pct": -41.71277184341267
+        }
+      ],
+      "transmitted_ratios": [
+        {
+          "transition": "n=1->2",
+          "ratio": 0.07461052678793942,
+          "diff_vs_exp_neg_pi_pct": 72.65392675694497
+        },
+        {
+          "transition": "n=2->3",
+          "ratio": 0.028935213466161614,
+          "diff_vs_exp_neg_pi_pct": -33.04191189156985
+        },
+        {
+          "transition": "n=3->4",
+          "ratio": 0.025495787837680056,
+          "diff_vs_exp_neg_pi_pct": -41.00098102176939
+        }
+      ]
+    },
+    {
+      "inc_deg": 76.0,
+      "psi_deg": 90.0,
+      "direction": "polar norte (+beta)",
+      "shadow_centroid_alpha": 0.6482412117292791,
+      "rho_crit": 5.235825893017701,
+      "reflected_eps": [
+        {
+          "n_crossings": 2,
+          "eps": 0.022284587589401276
+        },
+        {
+          "n_crossings": 3,
+          "eps": 0.0009682079175391064
+        },
+        {
+          "n_crossings": 4,
+          "eps": 4.477374600592215e-05
+        },
+        {
+          "n_crossings": 5,
+          "eps": 2.078702952994531e-06
+        }
+      ],
+      "transmitted_eps": [
+        {
+          "n_crossings": 1,
+          "eps": 0.2533913648486885
+        },
+        {
+          "n_crossings": 2,
+          "eps": 0.019471531444658494
+        },
+        {
+          "n_crossings": 3,
+          "eps": 0.0009596256614774936
+        },
+        {
+          "n_crossings": 4,
+          "eps": 4.4749701725845476e-05
+        },
+        {
+          "n_crossings": 5,
+          "eps": 2.078639173183361e-06
+        }
+      ],
+      "reflected_ratios": [
+        {
+          "transition": "n=2->3",
+          "ratio": 0.043447423635499256,
+          "diff_vs_exp_neg_pi_pct": 0.5403476035237276
+        },
+        {
+          "transition": "n=3->4",
+          "ratio": 0.04624393706645527,
+          "diff_vs_exp_neg_pi_pct": 7.011673378442951
+        },
+        {
+          "transition": "n=4->5",
+          "ratio": 0.046426826844454434,
+          "diff_vs_exp_neg_pi_pct": 7.43489299227853
+        }
+      ],
+      "transmitted_ratios": [
+        {
+          "transition": "n=1->2",
+          "ratio": 0.07684370561043322,
+          "diff_vs_exp_neg_pi_pct": 77.82165722948106
+        },
+        {
+          "transition": "n=2->3",
+          "ratio": 0.049283522675395,
+          "diff_vs_exp_neg_pi_pct": 14.045485009192294
+        },
+        {
+          "transition": "n=3->4",
+          "ratio": 0.046632456302748634,
+          "diff_vs_exp_neg_pi_pct": 7.910733801341641
+        },
+        {
+          "transition": "n=4->5",
+          "ratio": 0.04645034699712489,
+          "diff_vs_exp_neg_pi_pct": 7.489320254640841
+        }
+      ]
+    },
+    {
+      "inc_deg": 76.0,
+      "psi_deg": 0.0,
+      "direction": "retrogrado (+alpha)",
+      "shadow_centroid_alpha": 0.6482412117292791,
+      "rho_crit": 5.275802237407866,
+      "reflected_eps": [
+        {
+          "n_crossings": 2,
+          "eps": 0.16154986699267984
+        },
+        {
+          "n_crossings": 3,
+          "eps": 0.01052444591372599
+        },
+        {
+          "n_crossings": 4,
+          "eps": 0.0008535051978450546
+        },
+        {
+          "n_crossings": 5,
+          "eps": 7.022780960650107e-05
+        }
+      ],
+      "transmitted_eps": [
+        {
+          "n_crossings": 2,
+          "eps": 0.10750459714319462
+        },
+        {
+          "n_crossings": 3,
+          "eps": 0.01017952455182206
+        },
+        {
+          "n_crossings": 4,
+          "eps": 0.0008510949203808733
+        },
+        {
+          "n_crossings": 5,
+          "eps": 7.021094981654647e-05
+        }
+      ],
+      "reflected_ratios": [
+        {
+          "transition": "n=2->3",
+          "ratio": 0.06514673214929279,
+          "diff_vs_exp_neg_pi_pct": 50.75405046967836
+        },
+        {
+          "transition": "n=3->4",
+          "ratio": 0.08109739979108188,
+          "diff_vs_exp_neg_pi_pct": 87.66500018830432
+        },
+        {
+          "transition": "n=4->5",
+          "ratio": 0.08228164255333595,
+          "diff_vs_exp_neg_pi_pct": 90.4054199646958
+        }
+      ],
+      "transmitted_ratios": [
+        {
+          "transition": "n=2->3",
+          "ratio": 0.09468920234418512,
+          "diff_vs_exp_neg_pi_pct": 119.11737270898297
+        },
+        {
+          "transition": "n=3->4",
+          "ratio": 0.08360851393875106,
+          "diff_vs_exp_neg_pi_pct": 93.4758922540079
+        },
+        {
+          "transition": "n=4->5",
+          "ratio": 0.08249485237807126,
+          "diff_vs_exp_neg_pi_pct": 90.89880226674467
+        }
+      ]
+    }
+  ]
+}

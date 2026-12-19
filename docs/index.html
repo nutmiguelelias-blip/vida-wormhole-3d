@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observatorio 3D · Agujero Negro vs. Agujero de Gusano (V.I.D.A.)</title>
+<style>
+  :root {
+    --bg: #0b0f15;
+    --panel: rgba(18, 24, 33, 0.92);
+    --border: #2d3748;
+    --txt: #e6edf3;
+    --muted: #9aa6b2;
+    --accent: #f2cc60;
+    --green: #3fb950;
+    --blue: #79c0ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--txt);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    overflow: hidden; height: 100vh; display: flex;
+  }
+  #viewport { flex: 1; position: relative; cursor: grab; }
+  #viewport:active { cursor: grabbing; }
+  canvas { width: 100%; height: 100%; display: block; }
+  #sidebar {
+    width: 360px; background: var(--panel); border-left: 1px solid var(--border);
+    padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+  }
+  h1 { font-size: 1.05rem; margin: 0; color: var(--accent); letter-spacing: 0.2px; }
+  .sub { font-size: 0.78rem; color: var(--muted); line-height: 1.38; margin: 0; }
+  .group {
+    background: rgba(11, 15, 21, 0.65); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .gtitle { font-size: 0.78rem; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.5px; }
+  label { font-size: 0.80rem; display: flex; justify-content: space-between; align-items: center; color: var(--txt); }
+  select, input[type="range"] { width: 100%; accent-color: var(--accent); }
+  select {
+    background: #161b22; color: var(--txt); border: 1px solid var(--border);
+    border-radius: 5px; padding: 5px 8px; font-size: 0.82rem;
+  }
+  .val { color: var(--accent); font-family: ui-monospace, Consolas, monospace; font-size: 0.78rem; }
+  .telemetry {
+    font-family: ui-monospace, Consolas, monospace; font-size: 0.76rem;
+    line-height: 1.5; color: #c9d1d9;
+  }
+  .badge-ok { color: var(--green); font-weight: 700; }
+  .badge-warn { color: #ff7b72; font-weight: 700; }
+  #hud {
+    position: absolute; top: 14px; left: 16px; background: rgba(11, 15, 21, 0.82);
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px;
+    font-size: 0.78rem; pointer-events: none; max-width: 520px; line-height: 1.4;
+  }
+  .note { font-size: 0.72rem; color: var(--muted); line-height: 1.35; border-top: 1px solid var(--border); padding-top: 8px; }
+</style>
+</head>
+<body>
+  <div id="viewport">
+    <canvas id="glcanvas"></canvas>
+    <div id="hud">
+      <strong style="color:#f2cc60">Arrastra el ratón</strong> para orbitar en 3D · <strong>Rueda</strong> para acercar/alejar.<br>
+      <span id="hud-desc">Modo dividido 50/50: Izquierda Kerr (0% cruce III→I) | Derecha Gusano (luz verde 532 nm del otro lado cruza b &lt; r₀).</span>
+    </div>
+  </div>
+  <aside id="sidebar">
+    <h1>Observatorio 3D · Trazado de Rayos</h1>
+    <p class="sub">Integrador RK4 relativista en GPU (WebGL2, 100% sin conexión). Conecta la validación Lean 4 (Kruskal, Morris-Thorne, TFD y 531+ teoremas V.I.D.A.) con óptica CIE 1931.</p>
+
+    <div class="group">
+      <div class="gtitle">Geometría Espaciotemporal</div>
+      <select id="mode">
+        <option value="2" selected>Comparación 50/50 (Kerr BH vs. Gusano 2 Lados)</option>
+        <option value="0">Agujero Negro de Kerr / Schwarzschild</option>
+        <option value="1">Agujero de Gusano Atravesable (Ellis / Teo)</option>
+      </select>
+      <select id="colormode">
+        <option value="0" selected>Arcoíris Físico CIE 1931 (590 nm + 532 nm)</option>
+        <option value="1">Mapa Científico (Origen ℓ&lt;0 y Subanillos n≥1)</option>
+      </select>
+    </div>
+
+    <div class="group">
+      <div class="gtitle">Cámara 3D y Espín</div>
+      <label>Inclinación θ₀ <span class="val" id="v-inc">75°</span></label>
+      <input type="range" id="inc" min="4" max="88" step="0.5" value="75">
+      <label>Distancia r_cam <span class="val" id="v-dist">30.0 M</span></label>
+      <input type="range" id="dist" min="14" max="55" step="0.5" value="30">
+      <label>Espín a/M <span class="val" id="v-spin">0.94</span></label>
+      <input type="range" id="spin" min="0" max="0.98" step="0.01" value="0.94">
+    </div>
+
+    <div class="group">
+      <div class="gtitle">Garganta y Otro Universo (ℓ &lt; 0)</div>
+      <label>Radio garganta r₀ <span class="val" id="v-r0">5.20 M</span></label>
+      <input type="range" id="r0" min="2.5" max="8.0" step="0.05" value="5.196">
+      <label>Emisión otro lado q (532 nm) <span class="val" id="v-q">1.00</span></label>
+      <input type="range" id="q" min="0" max="2.0" step="0.05" value="1.0">
+      <label>Asimetría potencial ΔΦ <span class="val" id="v-dphi">+0.05</span></label>
+      <input type="range" id="dphi" min="-0.35" max="0.35" step="0.01" value="0.05">
+    </div>
+
+    <div class="group">
+      <div class="gtitle">Telemetría Física Verificada</div>
+      <div class="telemetry" id="telemetry"></div>
+    </div>
+
+    <div class="note">
+      <strong>Aviso de rigor científico:</strong> Este visor integra geodésicas nulas 3D exactas del modelo elegido; no representa mediciones ópticas del EHT (230 GHz). En Relatividad General clásica, cruzar de ℓ&lt;0 a ℓ&gt;0 exige violar la Condición de Energía Nula (ρ + p_r &lt; 0) en la garganta; en Kruskal-Szekeres sin materia exótica la transmisión III→I es exactamente 0%.
+    </div>
+  </aside>
+
+<script>
+(() => {
+  const canvas = document.getElementById('glcanvas');
+  const gl = canvas.getContext('webgl2', { antialias: false });
+  if (!gl) {
+    document.getElementById('hud').textContent = 'WebGL2 no disponible en este navegador.';
+    return;
+  }
+
+  const vsSrc = `#version 300 es
+  in vec2 aPos;
+  out vec2 vUv;
+  void main() {
+    vUv = aPos;
+    gl_Position = vec4(aPos, 0.0, 1.0);
+  }`;
+
+  const fsSrc = `#version 300 es
+  precision highp float;
+  in vec2 vUv;
+  out vec4 fragColor;
+
+  uniform vec2 uRes;
+  uniform float uTime;
+  uniform int uMode;
+  uniform int uColorMode;
+  uniform float uCamR;
+  uniform float uInc;
+  uniform float uAz;
+  uniform float uSpin;
+  uniform float uR0;
+  uniform float uQ;
+  uniform float uDPhi;
+
+  const float PI = 3.14159265359;
+  const float TWO_PI = 6.28318530718;
+
+  vec3 wavelengthToRGB(float lam) {
+    if (lam < 360.0 || lam > 800.0) return vec3(0.0);
+    float d1 = (lam - 599.8) * (lam < 599.8 ? 0.0264 : 0.0323);
+    float d2 = (lam - 442.0) * (lam < 442.0 ? 0.0624 : 0.0374);
+    float d3 = (lam - 501.1) * (lam < 501.1 ? 0.0490 : 0.0382);
+    float X = 1.056*exp(-0.5*d1*d1) + 0.362*exp(-0.5*d2*d2) - 0.065*exp(-0.5*d3*d3);
+
+    float y1 = (lam - 568.8) * (lam < 568.8 ? 0.0213 : 0.0247);
+    float y2 = (lam - 530.9) * (lam < 530.9 ? 0.0613 : 0.0322);
+    float Y = 0.821*exp(-0.5*y1*y1) + 0.286*exp(-0.5*y2*y2);
+
+    float z1 = (lam - 437.0) * (lam < 437.0 ? 0.0845 : 0.0278);
+    float z2 = (lam - 459.0) * (lam < 459.0 ? 0.0385 : 0.0725);
+    float Z = 1.217*exp(-0.5*z1*z1) + 0.681*exp(-0.5*z2*z2);
+
+    return max(vec3(0.0), vec3(
+       3.2406*X - 1.5372*Y - 0.4986*Z,
+      -0.9689*X + 1.8758*Y + 0.0415*Z,
+       0.0557*X - 0.2040*Y + 1.0570*Z
+    ));
+  }
+
+  float hash2(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+  }
+
+  float vnoise(vec2 p, float perX) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float i0 = mod(i.x, perX);
+    float i1 = mod(i.x + 1.0, perX);
+    float a = mix(hash2(vec2(i0, i.y)), hash2(vec2(i1, i.y)), f.x);
+    float b = mix(hash2(vec2(i0, i.y + 1.0)), hash2(vec2(i1, i.y + 1.0)), f.x);
+    return mix(a, b, f.y);
+  }
+
+  float diskEmissivity(float r, float phi, float rIn, bool other) {
+    if (r <= rIn || r >= 22.0) return 0.0;
+    float om = (other ? -1.0 : 1.0) / pow(r, 1.5);
+    float ang = phi - 8.0 * om * uTime;
+    float u = fract(ang / TWO_PI);
+    float n1 = vnoise(vec2(u * 12.0, r * 0.9 + (other ? 31.0 : 0.0)), 12.0);
+    float n2 = vnoise(vec2(u * 24.0 + 0.2*n1, r * 2.0 + (other ? 77.0 : 0.0)), 24.0);
+    float spiral = 0.5 + 0.5 * cos(2.0 * ang + (other ? -2.4 : 2.1) * log(r / rIn) + 1.2 * n1);
+    float rad = smoothstep(rIn, rIn + 0.7, r) * exp(-0.21 * (r - rIn)) * smoothstep(22.0, 16.5, r);
+    float asym = other ? (0.55 + 0.75 * (0.5 - 0.5 * sin(phi))) : 1.0;
+    return rad * (0.28 + 0.75 * spiral + 0.45 * n2) * asym;
+  }
+
+  vec3 skyBg(float th, float ph, bool other) {
+    float u = fract(ph / TWO_PI) * 160.0;
+    float v = (th / PI) * 80.0;
+    float st = vnoise(vec2(u * 2.0, v * 2.0 + (other ? 100.0 : 0.0)), 320.0);
+    float star = pow(clamp((st - 0.85) / 0.15, 0.0, 1.0), 6.0) * 1.3;
+    float band = exp(-14.0 * (th - 0.5*PI)*(th - 0.5*PI));
+    if (!other) return vec3(0.008 + 0.022*band + star, 0.010 + 0.018*band + 0.96*star, 0.018 + 0.032*band + 0.9*star);
+    float sw = 0.5 + 0.5 * sin(3.0*ph + 4.0*cos(2.0*th));
+    return vec3(0.006 + 0.02*band*sw + 0.75*star, 0.028 + 0.095*band*(0.4+0.6*sw) + 1.05*star, 0.032 + 0.085*band + 0.95*star);
+  }
+
+  vec3 evalCrossing(float rHit, float phHit, float Lz, float a, float qScale, bool other, float nRatio, int ord, float rIn) {
+    float em = diskEmissivity(rHit, phHit, rIn, other);
+    if (em <= 1e-5) return vec3(0.0);
+    float omk = (other ? -1.0 : 1.0) / (pow(rHit, 1.5) + (other ? -a : a));
+    float grav = other ? (nRatio * sqrt(clamp(1.0 - 1.0/rHit, 0.25, 1.0))) : sqrt(clamp(1.0 - 3.0/rHit, 0.08, 1.0));
+    float g = clamp(grav / max(0.22, 1.0 - omk * Lz), 0.25, 2.4);
+    float inten = qScale * em * g * g * g;
+    if (uColorMode == 0) {
+      float lamObs = (other ? 532.0 : 590.0) / g;
+      vec3 c = wavelengthToRGB(lamObs);
+      vec3 w = other ? vec3(0.18, 0.95, 0.65) : vec3(1.05, 0.62, 0.22);
+      return inten * (0.72 * c + 0.35 * w * vec3(g, pow(g, 0.8), pow(g, 1.3)));
+    } else {
+      if (other) return inten * vec3(0.10, 1.15, 0.55);
+      if (ord == 0) return inten * vec3(1.10, 0.58, 0.12);
+      return inten * vec3(0.85, 0.95, 1.25);
+    }
+  }
+
+  // y = (r, th, ph, pr), pth separate
+  void kerrRhs(vec4 y, float pth, float a, float Lz, out vec4 dy, out float dpth) {
+    float r = y.x, th = y.y;
+    float r2 = r*r, a2 = a*a;
+    float D = r2 - 2.0*r + a2;
+    float st = max(1e-4, sin(th));
+    float ct = cos(th);
+    float s2 = st*st;
+    float f = (r2 + a2) - a*Lz;
+    float gth = Lz - a*s2;
+    dy.x = D * y.w;
+    dy.y = pth;
+    dy.z = (a*f)/D + gth/s2;
+    dy.w = -(r - 1.0)*y.w*y.w + (2.0*r*f)/D - ((r - 1.0)*f*f)/(D*D);
+    dpth = (ct / (s2*st)) * (Lz*Lz - a2*s2*s2);
+  }
+
+  void wormPot(float ell, float r0, float J, float dPhi, out float N, out float dN, out float om, out float dom) {
+    float R2 = ell*ell + r0*r0;
+    float R = sqrt(R2);
+    float th = tanh(ell / r0);
+    float phi = 0.5 * dPhi * (1.0 + th);
+    float dphi = (0.5 * dPhi / r0) * (1.0 - th*th);
+    N = exp(phi);
+    dN = N * dphi;
+    om = (2.0 * J) / (R2 * R);
+    dom = (-6.0 * J * ell) / (R2 * R2 * R);
+  }
+
+  void wormRhs(vec4 y, float pth, float r0, float J, float dPhi, float Lz, out vec4 dy, out float dpth) {
+    float ell = y.x, th = y.y;
+    float R2 = ell*ell + r0*r0;
+    float st = max(1e-4, sin(th));
+    float ct = cos(th);
+    float s2 = st*st;
+    float N, dN, om, dom;
+    wormPot(ell, r0, J, dPhi, N, dN, om, dom);
+    float Eeff = 1.0 - om*Lz;
+    float dUt = (Eeff * dom * Lz * N + Eeff * Eeff * dN) / (N*N*N);
+    dy.x = y.w;
+    dy.y = pth / R2;
+    dy.z = Lz / (R2 * s2) + (om * Eeff) / (N * N);
+    dy.w = (ell * (pth*pth + (Lz*Lz)/s2)) / (R2*R2) - dUt;
+    dpth = (Lz * Lz * ct) / (R2 * s2 * st);
+  }
+
+  void main() {
+    float aspect = uRes.x / uRes.y;
+    float tanH = tan(0.5 * radians(44.0));
+    float sx = vUv.x * aspect * tanH;
+    float sy = vUv.y * tanH;
+    vec3 dir = normalize(vec3(-1.0, -sy, -sx));
+
+    int effMode = uMode;
+    if (uMode == 2) effMode = (vUv.x < 0.0) ? 0 : 1;
+
+    vec3 acc = vec3(0.0);
+    float st0 = max(1e-4, sin(uInc));
+
+    if (effMode == 0) {
+      float a = uSpin;
+      float r0 = uCamR;
+      float rPlus = 1.0 + sqrt(max(0.0, 1.0 - a*a));
+      float rIn = mix(6.0, 2.4, a*a);
+      float D0 = r0*r0 - 2.0*r0 + a*a;
+      float Sig0 = r0*r0 + a*a*cos(uInc)*cos(uInc);
+      float mt = sqrt(D0 / Sig0);
+      float Lz = (r0 * st0 * dir.z) / mt;
+      float pth = (sqrt(Sig0) * dir.y) / mt;
+      float f0 = (r0*r0 + a*a) - a*Lz;
+      float gth0 = Lz - a*st0*st0;
+      float pr2 = ((f0*f0)/D0 - pth*pth - (gth0*gth0)/(st0*st0)) / D0;
+      vec4 y = vec4(r0, uInc, uAz, -sqrt(max(0.0, pr2)));
+
+      int crossCount = 0;
+      bool cap = false;
+      for (int i = 0; i < 420; i++) {
+        if (y.x <= rPlus * 1.02) { cap = true; break; }
+        if (y.x > uCamR * 1.3 && y.w > 0.0) break;
+        float h = clamp(0.085 * (y.x - rPlus) / (y.x*y.x + 1.0), 0.0002, 0.08);
+        if (abs(y.y - 0.5*PI) < 0.10) h = min(h, 0.018);
+        float stc = abs(sin(y.y));
+        if (stc < 0.12) h = min(h, max(0.00015, 0.02 * stc));
+        vec4 prev = y;
+        vec4 k1, k2, k3, k4; float p1, p2, p3, p4;
+        kerrRhs(y, pth, a, Lz, k1, p1);
+        kerrRhs(y + 0.5*h*k1, pth + 0.5*h*p1, a, Lz, k2, p2);
+        kerrRhs(y + 0.5*h*k2, pth + 0.5*h*p2, a, Lz, k3, p3);
+        kerrRhs(y + h*k3, pth + h*p3, a, Lz, k4, p4);
+        y += (h/6.0)*(k1 + 2.0*k2 + 2.0*k3 + k4);
+        pth += (h/6.0)*(p1 + 2.0*p2 + 2.0*p3 + p4);
+        if (y.y < 1e-3) { y.y = 2e-3 - y.y; pth = -pth; y.z += PI; }
+        if (y.y > PI - 1e-3) { y.y = 2.0*(PI - 1e-3) - y.y; pth = -pth; y.z += PI; }
+
+        float c0 = prev.y - 0.5*PI, c1 = y.y - 0.5*PI;
+        if (c0 * c1 <= 0.0 && crossCount < 3) {
+          float fr = abs(c0) / (abs(c0) + abs(c1) + 1e-7);
+          acc += evalCrossing(mix(prev.x, y.x, fr), mix(prev.z, y.z, fr), Lz, a, 1.0, false, 1.0, crossCount, max(3.2, rIn));
+          crossCount++;
+        }
+      }
+      if (!cap) acc += skyBg(y.y, y.z, false);
+    } else {
+      float r0 = uR0;
+      float J = uSpin * r0 * 0.35;
+      float ell0 = sqrt(max(1.0, uCamR*uCamR - r0*r0));
+      float R0 = sqrt(ell0*ell0 + r0*r0);
+      float Ncam, d1, omc, d2;
+      wormPot(ell0, r0, J, uDPhi, Ncam, d1, omc, d2);
+      float Lz = (R0 * st0 * dir.z) / Ncam;
+      float pth = (R0 * dir.y) / Ncam;
+      float Eeff = 1.0 - omc*Lz;
+      float pell2 = (Eeff*Eeff)/(Ncam*Ncam) - (pth*pth + (Lz*Lz)/(st0*st0))/(R0*R0);
+      vec4 y = vec4(ell0, uInc, uAz, -sqrt(max(0.0, pell2)));
+
+      int cR = 0, cL = 0;
+      float rInW = max(6.0, r0 * 1.12);
+      for (int i = 0; i < 420; i++) {
+        if (abs(y.x) > ell0 * 1.3 && (y.x * y.w > 0.0)) break;
+        float R = sqrt(y.x*y.x + r0*r0);
+        float h = clamp(0.11 * R, 0.05, 0.85);
+        if (abs(y.y - 0.5*PI) < 0.10) h = min(h, 0.10);
+        float stc = abs(sin(y.y));
+        if (stc < 0.12) h = min(h, max(0.004, 0.15 * R * stc));
+        vec4 prev = y;
+        vec4 k1, k2, k3, k4; float p1, p2, p3, p4;
+        wormRhs(y, pth, r0, J, uDPhi, Lz, k1, p1);
+        wormRhs(y + 0.5*h*k1, pth + 0.5*h*p1, r0, J, uDPhi, Lz, k2, p2);
+        wormRhs(y + 0.5*h*k2, pth + 0.5*h*p2, r0, J, uDPhi, Lz, k3, p3);
+        wormRhs(y + h*k3, pth + h*p3, r0, J, uDPhi, Lz, k4, p4);
+        y += (h/6.0)*(k1 + 2.0*k2 + 2.0*k3 + k4);
+        pth += (h/6.0)*(p1 + 2.0*p2 + 2.0*p3 + p4);
+        if (y.y < 1e-3) { y.y = 2e-3 - y.y; pth = -pth; y.z += PI; }
+        if (y.y > PI - 1e-3) { y.y = 2.0*(PI - 1e-3) - y.y; pth = -pth; y.z += PI; }
+
+        float c0 = prev.y - 0.5*PI, c1 = y.y - 0.5*PI;
+        if (c0 * c1 <= 0.0 && (cR + cL) < 5) {
+          float fr = abs(c0) / (abs(c0) + abs(c1) + 1e-7);
+          float ellH = mix(prev.x, y.x, fr);
+          float phH = mix(prev.z, y.z, fr);
+          float RH = sqrt(ellH*ellH + r0*r0);
+          if (ellH >= 0.0 && cR < 3) {
+            acc += evalCrossing(RH, phH, Lz, uSpin, 1.0, false, 1.0, cR, rInW);
+            cR++;
+          } else if (ellH < 0.0 && uQ > 0.0 && cL < 3) {
+            float Nem, a1, a2, a3;
+            wormPot(ellH, r0, J, uDPhi, Nem, a1, a2, a3);
+            acc += evalCrossing(RH, phH, Lz, uSpin, uQ, true, Nem / Ncam, cL, rInW);
+            cL++;
+          }
+        }
+      }
+      bool otherEnd = (y.x < 0.0);
+      acc += (otherEnd ? max(0.15, uQ) : 1.0) * skyBg(y.y, y.z, otherEnd);
+    }
+
+    if (uMode == 2 && abs(vUv.x) * uRes.x < 2.2) acc = vec3(0.85, 0.85, 0.90);
+
+    vec3 v = max(vec3(0.0), acc * 1.45);
+    vec3 mapped = (v * (2.51*v + 0.03)) / (v * (2.43*v + 0.59) + 0.14);
+    fragColor = vec4(pow(clamp(mapped, 0.0, 1.0), vec3(1.0/2.2)), 1.0);
+  }`;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const locPos = gl.getAttribLocation(prog, 'aPos');
+  gl.enableVertexAttribArray(locPos);
+  gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
+
+  const U = name => gl.getUniformLocation(prog, name);
+  let az = 0.32;
+  const elInc = document.getElementById('inc');
+  const elDist = document.getElementById('dist');
+  const elSpin = document.getElementById('spin');
+  const elR0 = document.getElementById('r0');
+  const elQ = document.getElementById('q');
+  const elDPhi = document.getElementById('dphi');
+  const elMode = document.getElementById('mode');
+  const elCMode = document.getElementById('colormode');
+
+  let dragging = false, lx = 0, ly = 0;
+  canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    az -= (e.clientX - lx) * 0.008;
+    let incVal = parseFloat(elInc.value) - (e.clientY - ly) * 0.25;
+    elInc.value = Math.max(4, Math.min(88, incVal)).toFixed(1);
+    lx = e.clientX; ly = e.clientY;
+  });
+  canvas.addEventListener('pointerup', () => { dragging = false; });
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    let d = parseFloat(elDist.value) + e.deltaY * 0.02;
+    elDist.value = Math.max(14, Math.min(55, d)).toFixed(1);
+  }, { passive: false });
+
+  function updateUI() {
+    const inc = parseFloat(elInc.value);
+    const dist = parseFloat(elDist.value);
+    const spin = parseFloat(elSpin.value);
+    const r0 = parseFloat(elR0.value);
+    const q = parseFloat(elQ.value);
+    const dphi = parseFloat(elDPhi.value);
+    document.getElementById('v-inc').textContent = inc.toFixed(1) + '°';
+    document.getElementById('v-dist').textContent = dist.toFixed(1) + ' M';
+    document.getElementById('v-spin').textContent = spin.toFixed(2);
+    document.getElementById('v-r0').textContent = r0.toFixed(2) + ' M';
+    document.getElementById('v-q').textContent = q.toFixed(2);
+    document.getElementById('v-dphi').textContent = (dphi >= 0 ? '+' : '') + dphi.toFixed(2);
+
+    const rPlus = 1.0 + Math.sqrt(Math.max(0, 1 - spin*spin));
+    const rMinus = 1.0 - Math.sqrt(Math.max(0, 1 - spin*spin));
+    const gAsym = Math.exp(-dphi);
+    const lamGreenArr = (532.0 / gAsym).toFixed(1);
+    document.getElementById('telemetry').innerHTML =
+      `Kerr r₊ / r₋ : ${rPlus.toFixed(3)} M / ${rMinus.toFixed(3)} M<br>` +
+      `Sombra a=0   : 3√3 M = 5.196 M<br>` +
+      `Cruce III→I  : <span class="badge-warn">0.0% (Kerr/Kruskal)</span><br>` +
+      `Cruce ℓ&lt;0→ℓ&gt;0: <span class="badge-ok">100% si b &lt; ${r0.toFixed(2)} M (NEC&lt;0)</span><br>` +
+      `532 nm (ΔΦ)  : llega base ~ ${lamGreenArr} nm<br>` +
+      `Subanillos   : e⁻ᵖⁱ ≈ 4.321% por media vuelta`;
+  }
+
+  let tStart = performance.now();
+  function frame(now) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * 0.75;
+    const w = Math.floor(canvas.clientWidth * dpr);
+    const h = Math.floor(canvas.clientHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w; canvas.height = h;
+      gl.viewport(0, 0, w, h);
+    }
+    updateUI();
+    gl.uniform2f(U('uRes'), w, h);
+    gl.uniform1f(U('uTime'), (now - tStart) * 0.001);
+    gl.uniform1i(U('uMode'), parseInt(elMode.value, 10));
+    gl.uniform1i(U('uColorMode'), parseInt(elCMode.value, 10));
+    gl.uniform1f(U('uCamR'), parseFloat(elDist.value));
+    gl.uniform1f(U('uInc'), parseFloat(elInc.value) * Math.PI / 180.0);
+    gl.uniform1f(U('uAz'), az);
+    gl.uniform1f(U('uSpin'), parseFloat(elSpin.value));
+    gl.uniform1f(U('uR0'), parseFloat(elR0.value));
+    gl.uniform1f(U('uQ'), parseFloat(elQ.value));
+    gl.uniform1f(U('uDPhi'), parseFloat(elDPhi.value));
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

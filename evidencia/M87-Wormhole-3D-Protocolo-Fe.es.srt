@@ -1,0 +1,74 @@
+1
+00:00:00,400 --> 00:00:05,500
+Dra. Katie Bouman y colaboración EHT: gracias por abrir los datos de M87*.
+¿Puede un agujero negro rotante parecerse a un agujero de gusano atravesable?
+
+2
+00:00:05,600 --> 00:00:10,800
+Los datos del EHT son radio a 1.3 mm; aquí simulamos luz óptica de 590 y 532 nm
+(CIE 1931) y auditamos cada ecuación con 742 teoremas en Lean 4.
+
+3
+00:00:11,200 --> 00:00:19,500
+Al orbitar en 3D de 17° a 80° (a/M = 0.94), un Kerr y un gusano de Teo calibrado
+pueden compartir la misma silueta exterior: son Gemelos topológicos.
+
+4
+00:00:19,600 --> 00:00:27,800
+En CAJA-A (Claude Opus 5.5) se demostró con la cónica t² - ts + s² = 3 que
+ningún clasificador recupera la topología usando solo ancho D y centroide δx.
+
+5
+00:00:28,200 --> 00:00:36,500
+Volamos ahora en 3D a través de la garganta rotante de Teo: de ℓ = +20 M
+hacia el anillo ℓ = 0 usando una tétrada ZAMO exacta (|H| = 5.55×10⁻¹⁷).
+
+6
+00:00:36,600 --> 00:00:43,000
+Al cruzar ℓ = 0 emergemos en el segundo espacio asintótico (ℓ negativo)
+y giramos 180° para ver el disco verde contrarrotativo y el portal.
+
+7
+00:00:43,100 --> 00:00:48,800
+Lean 4 demuestra el precio clásico: abrir la garganta (b'(r₀) menor que 1)
+obliga a violar la Condición de Energía Nula (ρ + p_r menor que 0).
+
+8
+00:00:49,200 --> 00:00:57,000
+Post-mortem del fallo sellado PA2 (-8.19 %): en Kerr a/M = 0.94 la cuerda ecuatorial
+cae a 9.54 M, pero el diámetro vertical máximo a 90° vale exactamente 6√3 M.
+
+9
+00:00:57,100 --> 00:01:04,800
+Fuera del ecuador, los subanillos transmitidos convergen a e^(-γ) por encima,
+y el gradiente prógrado-retrógrado invierte su signo entre Kerr y Teo.
+
+10
+00:01:05,200 --> 00:01:12,000
+En Kruskal, 0 de 200 curvas causales cruzan III → I. En cuántica TFD,
+500 unitarias SU(2) y 50 canales Kraus confirman No-Señalización exacta.
+
+11
+00:01:12,100 --> 00:01:18,800
+Con acoplamiento GJW la señal emerge en X_R (fallo honesto Q4 en Y_R),
+y Physika 0.2.0 valida el control mecánico newtoniano de garganta 3D.
+
+12
+00:01:19,200 --> 00:01:27,200
+Contraste contra 45,623 visibilidades públicas del EHT 2017 M87*:
+el nulo observado en 3.71 Gλ (0.053 Jy) refuta una garganta central brillante.
+
+13
+00:01:27,300 --> 00:01:34,800
+Un flujo central η = 0.35 empeora χ² en +347.8 %. En el modelo simétrico,
+Δχ² ≤ +10 % acota η_max ≤ 0.037–0.058 (cota dependiente del modelo).
+
+14
+00:01:35,200 --> 00:01:44,300
+Índice Maestro Lean 4: 742 teoremas verificados (0 sorry) y sobres SHA-256.
+Publicamos tres vías directas para validar o refutar cada resultado.
+
+15
+00:01:44,600 --> 00:01:53,500
+Gracias a Katie Bouman, EHT, CIE, Ravi Parikh (Physika), Erik Satie (1888)
+y Lean 4. Obra independiente (Made with AI). Coordinación: Miguel.

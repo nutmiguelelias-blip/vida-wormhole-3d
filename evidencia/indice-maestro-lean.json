@@ -1,0 +1,444 @@
+{
+  "date": "2026-12-19",
+  "all_verified_pass": true,
+  "counting_policy": "Conforme a ESTADO.md ('No sumar lemas auxiliares al recuento de conclusiones'), el conteo principal suma los 531 teoremas base verificados de conteo-lean.json (492 publicos + 39 privados, excluyendo 13 lemmas auxiliares) mas los 211 teoremas principales certificados individualmente con #print axioms en los 8 modulos fisicos, reversibles, opticos y relativistas (= 742 teoremas verificados, 0 sorry). Por transparencia se desglosan tambien los 79 teoremas auxiliares publicos (68 en ReversibleAffineXor.lean y 11 en WormholeBlackHole.lean) y 2 privados.",
+  "counts": {
+    "vida_base_canonical_primary": 478,
+    "vida_base_siblings_delta": 53,
+    "vida_base_verified_theorems": 531,
+    "vida_base_public_theorems": 492,
+    "vida_base_private_theorems": 39,
+    "vida_base_auxiliary_lemmas_excluded": 13,
+    "physical_reversible_optical_relativistic_theorems": 211,
+    "extended_auxiliary_public_theorems_excluded": 79,
+    "extended_all_public_theorem_decls": 290,
+    "extended_private_theorems": 2,
+    "grand_total_verified_theorems": 742,
+    "grand_total_strictly_public_certified_theorems": 703,
+    "grand_total_all_theorem_decls_including_aux": 823,
+    "total_sorry_or_custom_axioms": 0
+  },
+  "vida_base_source": "C:\\Users\\alner\\Documents\\Codex\\2026-12-14\\re\\outputs\\conteo-lean.json",
+  "vida_base_sha256": "04ca0ac4956021f577c4890baf7cdc2d51ca73179b2fbcd7126601e3e253029a",
+  "extended_modules": [
+    {
+      "module": "ReversibleAffineXor.lean",
+      "domain": "Logica reversible 0-ancilla F_{2c+1,c} (incl. F_{73,36})",
+      "path": "D:\\antigravity-trabajo\\repo-vida-correccion\\ReversibleAffineXor.lean",
+      "sha256": "fd2ce38867f07997c6b1fac32ed2f0a2f395319a8f7a1178fa55a4ceb15ebfe6",
+      "certified_theorems": 35,
+      "auxiliary_public_theorems": 68,
+      "all_public_theorem_decls": 103,
+      "private_theorems": 0,
+      "forbidden_tokens": {
+        "sorry": 0,
+        "admit": 0,
+        "native_decide": 0,
+        "implemented_by": 0,
+        "unsafe": 0
+      },
+      "custom_axiom_decls": 0,
+      "compile_audit": {
+        "exit_code": 0,
+        "print_axioms_checked": 35,
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "pass": true
+      },
+      "verified_pass": true
+    },
+    {
+      "module": "Universe2.lean",
+      "domain": "Optica relativista, desplazamiento Doppler/gravitatorio e identificabilidad",
+      "path": "D:\\VIDA-M87-Universe-2-20261217\\formal\\Universe2.lean",
+      "sha256": "8a81cf8b15a3a5f2ba92a611102ce4c6e14bef5f1702cd9ea4aae3338743ae8f",
+      "certified_theorems": 31,
+      "auxiliary_public_theorems": 0,
+      "all_public_theorem_decls": 31,
+      "private_theorems": 0,
+      "forbidden_tokens": {
+        "sorry": 0,
+        "admit": 0,
+        "native_decide": 0,
+        "implemented_by": 0,
+        "unsafe": 0
+      },
+      "custom_axiom_decls": 0,
+      "compile_audit": {
+        "exit_code": 0,
+        "print_axioms_checked": 31,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "pass": true,
+        "toolchain_note": "Lean 4.37.0-rc1 + Mathlib (auditado en optics2.log, 31 #print axioms)"
+      },
+      "verified_pass": true
+    },
+    {
+      "module": "antivida_hadamard_duality.lean",
+      "domain": "Dualidad Hadamard y cuantizacion ortogonal sm_75",
+      "path": "D:\\antigravity-trabajo\\nvidia-1650-vida-steroids-20261217\\lean\\antivida_hadamard_duality.lean",
+      "sha256": "29e8ef64a121d83e2fee9f5f1facbde4ed58edc08c52bfb52d537d81cec4e782",
+      "certified_theorems": 22,
+      "auxiliary_public_theorems": 0,
+      "all_public_theorem_decls": 22,
+      "private_theorems": 0,
+      "forbidden_tokens": {
+        "sorry": 0,
+        "admit": 0,
+        "native_decide": 0,
+        "implemented_by": 0,
+        "unsafe": 0
+      },
+      "custom_axiom_decls": 0,
+      "compile_audit": {
+        "exit_code": 0,
+        "print_axioms_checked": 22,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "pass": true
+      },
+      "verified_pass": true
+    },
+    {
+      "module": "WormholeBlackHole.lean",
+      "domain": "Kruskal-Szekeres, NEC Morris-Thorne, Ellis, TFD/GJW, No-Signaling Z[i]",
+      "path": "D:\\antigravity-trabajo\\agujero-negro-wormhole-lean-20261219\\lean\\WormholeBlackHole.lean",
+      "sha256": "2a61596bd036d4c7b3fb89aad58919c7b54febee3435f56ef1cf2c31bd47b44d",
+      "certified_theorems": 42,
+      "auxiliary_public_theorems": 11,
+      "all_public_theorem_decls": 53,
+      "private_theorems": 2,
+      "forbidden_tokens": {
+        "sorry": 0,
+        "admit": 0,
+        "native_decide": 0,
+        "implemented_by": 0,
+        "unsafe": 0
+      },
+      "custom_axiom_decls": 0,
+      "compile_audit": {
+        "exit_code": 0,
+        "print_axioms_checked": 42,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "pass": true
+      },
+      "verified_pass": true
+    },
+    {
+      "module": "KerrTeo.lean",
+      "domain": "Avalancha Caja A (Opus 5.5): Kerr, ergosfera, conica diofantica t^2-ts+s^2=3, gemelos Teo",
+      "path": "D:\\antigravity-trabajo\\avalancha-bh-wormhole-20261219\\CAJA-A-KERR\\KerrTeo.lean",
+      "sha256": "b1bc0595deae1d305866d5a63237960883113f7b42d2131fc0594709dd9e33db",
+      "certified_theorems": 23,
+      "auxiliary_public_theorems": 0,
+      "all_public_theorem_decls": 23,
+      "private_theorems": 0,
+      "forbidden_tokens": {
+        "sorry": 0,
+        "admit": 0,
+        "native_decide": 0,
+        "implemented_by": 0,
+        "unsafe": 0
+      },
+      "custom_axiom_decls": 0,
+      "compile_audit": {
+        "exit_code": 0,
+        "print_axioms_checked": 23,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "pass": true
+      },
+      "verified_pass": true
+    },
+    {
+      "module": "HorizonSchurVida.lean",
+      "domain": "Avalancha Caja B (Opus 5.5): Bekenstein/MeasuredBlock, F_{73,36}, Schur N-modos, SafeRound",
+      "path": "D:\\antigravity-trabajo\\avalancha-bh-wormhole-20261219\\CAJA-B-SCHUR-VIDA\\HorizonSchurVida.lean",
+      "sha256": "6242f1887da22f2a7006ebb25d7a4664dd0c35ce7b84bb6da898027f308a9f6c",
+      "certified_theorems": 21,
+      "auxiliary_public_theorems": 0,
+      "all_public_theorem_decls": 21,
+      "private_theorems": 0,
+      "forbidden_tokens": {
+        "sorry": 0,
+        "admit": 0,
+        "native_decide": 0,
+        "implemented_by": 0,
+        "unsafe": 0
+      },
+      "custom_axiom_decls": 0,
+      "compile_audit": {
+        "exit_code": 0,
+        "print_axioms_checked": 21,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "pass": true
+      },
+      "verified_pass": true
+    },
+    {
+      "module": "SubringsEHT.lean",
+      "domain": "Avalancha Caja C (Opus 5.5): Subanillos, nulo EHT, fases de cierre y bispectro 180°",
+      "path": "D:\\antigravity-trabajo\\avalancha-bh-wormhole-20261219\\CAJA-C-SUBRINGS-EHT\\SubringsEHT.lean",
+      "sha256": "199badbc3b44d25cbb5a4d2570b6fd82134c58cef67cc5c0024a192cab8d1574",
+      "certified_theorems": 22,
+      "auxiliary_public_theorems": 0,
+      "all_public_theorem_decls": 22,
+      "private_theorems": 0,
+      "forbidden_tokens": {
+        "sorry": 0,
+        "admit": 0,
+        "native_decide": 0,
+        "implemented_by": 0,
+        "unsafe": 0
+      },
+      "custom_axiom_decls": 0,
+      "compile_audit": {
+        "exit_code": 0,
+        "print_axioms_checked": 22,
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "pass": true
+      },
+      "verified_pass": true
+    },
+    {
+      "module": "Subrings3DKerrTeo.lean",
+      "domain": "Etapa 3D: Post-mortem PA2 polar vs ecuatorial, subanillos 3D por encima/debajo y gradiente Kerr/Teo",
+      "path": "D:\\antigravity-trabajo\\agujero-negro-wormhole-lean-20261219\\lean\\Subrings3DKerrTeo.lean",
+      "sha256": "9ed6b9abb44e1c8738d053f789aa800aa7b96d5788c0df0653dda2cbd7cfd772",
+      "certified_theorems": 15,
+      "auxiliary_public_theorems": 0,
+      "all_public_theorem_decls": 15,
+      "private_theorems": 0,
+      "forbidden_tokens": {
+        "sorry": 0,
+        "admit": 0,
+        "native_decide": 0,
+        "implemented_by": 0,
+        "unsafe": 0
+      },
+      "custom_axiom_decls": 0,
+      "compile_audit": {
+        "exit_code": 0,
+        "print_axioms_checked": 15,
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "unexpected_axioms": [],
+        "sorryAx": false,
+        "pass": true
+      },
+      "verified_pass": true
+    }
+  ],
+  "protocolo_fe_seals": {
+    "stage1_sealed_prediction": {
+      "path": "D:\\antigravity-trabajo\\agujero-negro-wormhole-lean-20261219\\PREDICCION-SELLADA.md",
+      "sha256": "59e3dc13566c130f55b566964e387f8ec2707fda63d0a554870a5cb9d6b05d18"
+    },
+    "stage2_avalancha_sealed_prediction": {
+      "path": "D:\\antigravity-trabajo\\cajas\\lado-orquestador\\agujero-negro-3d-20261219\\PREDICCION-SELLADA-avalancha-bh3d.md",
+      "sha256": "9d0ea2e7bcccd7081d4f9aaeb91aece71c32fad49974ffb00a94f6b453152ba7"
+    },
+    "stage3_3d_subrings_evidence": {
+      "subrings_3d_json_path": "D:\\antigravity-trabajo\\agujero-negro-wormhole-lean-20261219\\evidencia\\subrings_3d_kerr_teo.json",
+      "subrings_3d_json_sha256": "8a330b46cca341dfb428f8ecb8c6e8c7f920d16d057624249f92242b04b26ad2",
+      "subrings_3d_lean_path": "D:\\antigravity-trabajo\\agujero-negro-wormhole-lean-20261219\\lean\\Subrings3DKerrTeo.lean",
+      "subrings_3d_lean_sha256": "9ed6b9abb44e1c8738d053f789aa800aa7b96d5788c0df0653dda2cbd7cfd772"
+    },
+    "avalancha_cierre_fe": {
+      "CAJA-A-KERR": {
+        "entrada_intacta": true,
+        "entrada_msg": "OK sello intacto: 3 de 3 archivos verificados.",
+        "hipotesis_sellada_ok": true,
+        "hipotesis_sha256": "e6172fa6b5f6149970a10866ea1548b0ff0f0b62ecfce93c2d7094dea00cec5f",
+        "sobre_msg": "OK sobre sellado: D:\\antigravity-trabajo\\avalancha-bh-wormhole-20261219\\sobres\\sobre-CAJA-A-KERR-20261219-0713.zip\nSHA-256: aef7dfb2a4b4fcc3e30ad2e53023700efc87ac7e1dbb59b483b66b7ca825b396\nArchivos empaquetados: 23\nBitácora actualizada: D:\\antigravity-trabajo\\avalancha-bh-wormhole-20261219\\sobres\\HUELLAS-sobres.txt",
+        "lean_audit": {
+          "exists": true,
+          "file": "D:\\antigravity-trabajo\\avalancha-bh-wormhole-20261219\\CAJA-A-KERR\\KerrTeo.lean",
+          "sha256": "b1bc0595deae1d305866d5a63237960883113f7b42d2131fc0594709dd9e33db",
+          "forbidden_hits": [],
+          "exit_code": 0,
+          "public_theorems_count": 23,
+          "private_theorems_count": 0,
+          "public_theorems": [
+            "delta_vieta_factor",
+            "delta_vanishes_at_roots",
+            "subextremal_order",
+            "kerr_integer_horizons_witness",
+            "ergo_delta_gap",
+            "ergo_equator_root_two_M",
+            "ergo_poles_touch_horizon",
+            "ergo_equator_outside_horizon",
+            "teo_width_invariant",
+            "teo_centroid_shift",
+            "teo_readout_injective",
+            "delta_neg_between_horizons",
+            "delta_pos_outside_outer",
+            "delta_near_inner_exact",
+            "delta_shrinks_toward_inner",
+            "teo_gtt_never_vanishes",
+            "kerr_photon_orbits_exact",
+            "todo_kerr_tiene_gemelo_teo",
+            "teo_calibrado_admisible",
+            "gemelos_kerr_teo_concretos",
+            "lectura_no_se_deshace",
+            "no_clasificador_topologia",
+            "preprocesado_reversible_no_salva"
+          ],
+          "print_axioms_checked": 23,
+          "axioms_union": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "bad_axioms": [],
+          "sorryAx_detected": false,
+          "pass": true,
+          "compiler_excerpt": "'KerrTeo.delta_vieta_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KerrTeo.delta_vanishes_at_roots' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KerrTeo.subextremal_order' depends on axioms: [propext, Quot.sound]\n'KerrTeo.kerr_integer_horizons_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KerrTeo.ergo_delta_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KerrTeo.ergo_equator_root_two_M' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KerrTeo.ergo_poles_touch_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KerrTeo.ergo_equator_outside_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KerrTeo.teo_width_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KerrTeo.teo_centroid_shift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KerrTeo.teo_readout_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KerrTeo.delta_neg_between_horizons' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KerrTeo.delta_pos_outside_outer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KerrTeo.delta_near_inner"
+        },
+        "has_resultado": true,
+        "has_mediciones": true
+      },
+      "CAJA-B-SCHUR-VIDA": {
+        "entrada_intacta": true,
+        "entrada_msg": "OK sello intacto: 5 de 5 archivos verificados.",
+        "hipotesis_sellada_ok": true,
+        "hipotesis_sha256": "009a1f8499493c3e53d1b893a37873e5bd9885914a7317e24407691e4e5b8f38",
+        "sobre_msg": "OK sobre sellado: D:\\antigravity-trabajo\\avalancha-bh-wormhole-20261219\\sobres\\sobre-CAJA-B-SCHUR-VIDA-20261219-0713.zip\nSHA-256: 56dfa7105f2039e5ca25e424566672d81e0a7f260cddac1ea5e7bd02191aebb3\nArchivos empaquetados: 26\nBitácora actualizada: D:\\antigravity-trabajo\\avalancha-bh-wormhole-20261219\\sobres\\HUELLAS-sobres.txt",
+        "lean_audit": {
+          "exists": true,
+          "file": "D:\\antigravity-trabajo\\avalancha-bh-wormhole-20261219\\CAJA-B-SCHUR-VIDA\\HorizonSchurVida.lean",
+          "sha256": "6242f1887da22f2a7006ebb25d7a4664dd0c35ce7b84bb6da898027f308a9f6c",
+          "forbidden_hits": [],
+          "exit_code": 0,
+          "public_theorems_count": 21,
+          "private_theorems_count": 0,
+          "public_theorems": [
+            "diary_no_injective_recovery",
+            "diary_token_lower_bound",
+            "diary_token_sufficient",
+            "diary_token_examples",
+            "diary_five_needs_one_bit",
+            "block_readout_needs_one_bit",
+            "scrambler_73_36_bijective",
+            "scrambler_incompressible",
+            "scrambler_vs_trace_purity",
+            "mode_le",
+            "mode_eq_iff",
+            "detSchur_pos",
+            "gaussian_modes_schur_le",
+            "gaussian_modes_eq_of_uncoupled",
+            "gaussian_modes_strict_iff",
+            "gaussian_three_modes_example",
+            "prudent_no_universal_improvement",
+            "prudent_abstain_iff",
+            "fin4_cases",
+            "astro_ambiguity_instance",
+            "other_side_no_signaling"
+          ],
+          "print_axioms_checked": 21,
+          "axioms_union": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "bad_axioms": [],
+          "sorryAx_detected": false,
+          "pass": true,
+          "compiler_excerpt": "'HorizonSchurVida.diary_no_injective_recovery' depends on axioms: [propext, Quot.sound]\n'HorizonSchurVida.diary_token_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HorizonSchurVida.diary_token_sufficient' depends on axioms: [propext, Quot.sound]\n'HorizonSchurVida.diary_token_examples' depends on axioms: [propext, Quot.sound]\n'HorizonSchurVida.diary_five_needs_one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HorizonSchurVida.block_readout_needs_one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HorizonSchurVida.scrambler_73_36_bijective' depends on axioms: [propext, Quot.sound]\n'HorizonSchurVida.scrambler_incompressible' depends on axioms: [propext, Quot.sound]\n'HorizonSchurVida.scrambler_vs_trace_purity' depends on axioms: [propext, Quot.sound]\n'HorizonSchurVida.mode_le' depends on axioms: [propext, Quot.sound]\n'HorizonSchurVida.mode_eq_iff' depends on axioms: [propext, Quot.sound]\n'HorizonSchurVida.detSchur_pos' depends on axioms: [propext]\n'HorizonSchurVida.gaussian_modes_schur_le' depends on axioms: [propext, Quot.sound]\n'HorizonSchurVida.gaussian_modes_eq_of_uncoupled' depends on axioms: [propext, Quot.sound]\n'Hor"
+        },
+        "has_resultado": true,
+        "has_mediciones": true
+      },
+      "CAJA-C-SUBRINGS-EHT": {
+        "entrada_intacta": true,
+        "entrada_msg": "OK sello intacto: 12 de 12 archivos verificados.",
+        "hipotesis_sellada_ok": true,
+        "hipotesis_sha256": "2d3b51d231bc82bf36ec1f17cb136e19b8b87fe1942239382bdf577988f2f0af",
+        "sobre_msg": "OK sobre sellado: D:\\antigravity-trabajo\\avalancha-bh-wormhole-20261219\\sobres\\sobre-CAJA-C-SUBRINGS-EHT-20261219-0713.zip\nSHA-256: d3806747f2de761b673805ed7cdbfb1129604e39b1cf38b4438bc037fcfd19c4\nArchivos empaquetados: 28\nBitácora actualizada: D:\\antigravity-trabajo\\avalancha-bh-wormhole-20261219\\sobres\\HUELLAS-sobres.txt",
+        "lean_audit": {
+          "exists": true,
+          "file": "D:\\antigravity-trabajo\\avalancha-bh-wormhole-20261219\\CAJA-C-SUBRINGS-EHT\\SubringsEHT.lean",
+          "sha256": "199badbc3b44d25cbb5a4d2570b6fd82134c58cef67cc5c0024a192cab8d1574",
+          "forbidden_hits": [],
+          "exit_code": 0,
+          "public_theorems_count": 22,
+          "private_theorems_count": 0,
+          "public_theorems": [
+            "subanillo_mas_estrecho",
+            "subanillo_dos_pasos",
+            "suma_parcial_telescopica",
+            "suma_parcial_acotada",
+            "escalera_decreciente",
+            "visNulo_resta",
+            "relleno_eleva_minimo",
+            "relleno_nulo_exacto",
+            "relleno_hipotesis_encargo",
+            "nulo_rompe_gemelos",
+            "nulo_inyectivo",
+            "flujo_total_gemelos",
+            "cierre_invariante",
+            "cierre_cancela_estaciones",
+            "errores_invisibles_al_cierre",
+            "cierre_antisimetrico",
+            "cierre_distingue_giro",
+            "amplitudes_invariantes_giro",
+            "bispectro_giro",
+            "solo_amplitudes_gemelos",
+            "bispectro_rompe_gemelos",
+            "testigo_giro"
+          ],
+          "print_axioms_checked": 22,
+          "axioms_union": [
+            "Quot.sound",
+            "propext"
+          ],
+          "bad_axioms": [],
+          "sorryAx_detected": false,
+          "pass": true,
+          "compiler_excerpt": "'SubringsEHT.subanillo_mas_estrecho' depends on axioms: [propext]\n'SubringsEHT.subanillo_dos_pasos' depends on axioms: [propext]\n'SubringsEHT.suma_parcial_telescopica' depends on axioms: [propext, Quot.sound]\n'SubringsEHT.suma_parcial_acotada' depends on axioms: [propext, Quot.sound]\n'SubringsEHT.escalera_decreciente' depends on axioms: [propext]\n'SubringsEHT.visNulo_resta' depends on axioms: [propext, Quot.sound]\n'SubringsEHT.relleno_eleva_minimo' depends on axioms: [propext, Quot.sound]\n'SubringsEHT.relleno_nulo_exacto' depends on axioms: [propext, Quot.sound]\n'SubringsEHT.relleno_hipotesis_encargo' depends on axioms: [propext, Quot.sound]\n'SubringsEHT.nulo_rompe_gemelos' depends on axioms: [propext, Quot.sound]\n'SubringsEHT.nulo_inyectivo' depends on axioms: [propext, Quot.sound]\n'SubringsEHT.flujo_total_gemelos' depends on axioms: [propext, Quot.sound]\n'SubringsEHT.cierre_invariante' depends on axioms: [propext, Quot.sound]\n'SubringsEHT.cierre_cancela_estaciones' depends on axioms: [propext, Quot.sound]\n'SubringsEHT.errores_invisibles_al_cierre' depends on axioms: [propext, Quot.sound]\n'SubringsEHT.cierre_antisimetrico' depends on axioms: [propext, Quot.sound]\n'SubringsEHT.cier"
+        },
+        "has_resultado": true,
+        "has_mediciones": true
+      }
+    }
+  }
+}

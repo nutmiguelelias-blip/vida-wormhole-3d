@@ -1,0 +1,29 @@
+# Auditoria Lean 2026-12-19T07:06:58-06:00
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+## sha256 SubringsEHT.lean: 199badbc3b44d25cbb5a4d2570b6fd82134c58cef67cc5c0024a192cab8d1574
+'SubringsEHT.subanillo_mas_estrecho' depends on axioms: [propext]
+'SubringsEHT.subanillo_dos_pasos' depends on axioms: [propext]
+'SubringsEHT.suma_parcial_telescopica' depends on axioms: [propext, Quot.sound]
+'SubringsEHT.suma_parcial_acotada' depends on axioms: [propext, Quot.sound]
+'SubringsEHT.escalera_decreciente' depends on axioms: [propext]
+'SubringsEHT.visNulo_resta' depends on axioms: [propext, Quot.sound]
+'SubringsEHT.relleno_eleva_minimo' depends on axioms: [propext, Quot.sound]
+'SubringsEHT.relleno_nulo_exacto' depends on axioms: [propext, Quot.sound]
+'SubringsEHT.relleno_hipotesis_encargo' depends on axioms: [propext, Quot.sound]
+'SubringsEHT.nulo_rompe_gemelos' depends on axioms: [propext, Quot.sound]
+'SubringsEHT.nulo_inyectivo' depends on axioms: [propext, Quot.sound]
+'SubringsEHT.flujo_total_gemelos' depends on axioms: [propext, Quot.sound]
+'SubringsEHT.cierre_invariante' depends on axioms: [propext, Quot.sound]
+'SubringsEHT.cierre_cancela_estaciones' depends on axioms: [propext, Quot.sound]
+'SubringsEHT.errores_invisibles_al_cierre' depends on axioms: [propext, Quot.sound]
+'SubringsEHT.cierre_antisimetrico' depends on axioms: [propext, Quot.sound]
+'SubringsEHT.cierre_distingue_giro' depends on axioms: [propext, Quot.sound]
+'SubringsEHT.amplitudes_invariantes_giro' depends on axioms: [propext]
+'SubringsEHT.bispectro_giro' depends on axioms: [propext, Quot.sound]
+'SubringsEHT.solo_amplitudes_gemelos' depends on axioms: [propext]
+'SubringsEHT.bispectro_rompe_gemelos' depends on axioms: [propext, Quot.sound]
+'SubringsEHT.testigo_giro' does not depend on any axioms
+## exit_code=0
+## teoremas publicos: 22
+## busqueda de tokens prohibidos (fuera de comentarios):
+ninguno

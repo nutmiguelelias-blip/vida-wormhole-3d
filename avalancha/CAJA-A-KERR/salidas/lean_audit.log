@@ -1,0 +1,33 @@
+== Auditoria KerrTeo.lean  2026-12-19T07:09:43-06:00
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== sha256 KerrTeo.lean: b1bc0595deae1d305866d5a63237960883113f7b42d2131fc0594709dd9e33db
+== Compilacion: LEAN_PATH=build lean -j1 KerrTeo.lean
+'KerrTeo.delta_vieta_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KerrTeo.delta_vanishes_at_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KerrTeo.subextremal_order' depends on axioms: [propext, Quot.sound]
+'KerrTeo.kerr_integer_horizons_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KerrTeo.ergo_delta_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KerrTeo.ergo_equator_root_two_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KerrTeo.ergo_poles_touch_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KerrTeo.ergo_equator_outside_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KerrTeo.teo_width_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KerrTeo.teo_centroid_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KerrTeo.teo_readout_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KerrTeo.delta_neg_between_horizons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KerrTeo.delta_pos_outside_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KerrTeo.delta_near_inner_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KerrTeo.delta_shrinks_toward_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KerrTeo.teo_gtt_never_vanishes' depends on axioms: [propext, Quot.sound]
+'KerrTeo.kerr_photon_orbits_exact' does not depend on any axioms
+'KerrTeo.todo_kerr_tiene_gemelo_teo' does not depend on any axioms
+'KerrTeo.teo_calibrado_admisible' depends on axioms: [propext, Quot.sound]
+'KerrTeo.gemelos_kerr_teo_concretos' does not depend on any axioms
+'KerrTeo.lectura_no_se_deshace' does not depend on any axioms
+'KerrTeo.no_clasificador_topologia' does not depend on any axioms
+'KerrTeo.preprocesado_reversible_no_salva' does not depend on any axioms
+EXIT_CODE=0
+== Teoremas publicos: 23  | private: 0 | #print axioms: 23
+== Axiomas fuera de {propext, Classical.choice, Quot.sound}:
+  NINGUNO
+== Palabras prohibidas fuera de comentarios (sin lineas -- y bloques /- -/):
+   NINGUNA

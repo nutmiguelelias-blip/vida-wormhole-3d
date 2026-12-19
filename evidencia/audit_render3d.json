@@ -1,0 +1,17 @@
+{
+  "dll_compiled": true,
+  "max_hamiltonian_err_kerr_3d": 1.0624289892291472e-08,
+  "max_hamiltonian_err_wormhole_3d": 5.4789506265251475e-14,
+  "b_crit_a0_measured_3d": 5.195725695355212,
+  "b_crit_a0_exact": 5.196152422706632,
+  "b_crit_a0_abs_err": 0.00042672735142001983,
+  "wormhole_test_ray_crossed_to_ell": -14.689779372729689,
+  "render_seconds": 40.423,
+  "plates": [
+    "D:\\antigravity-trabajo\\agujero-negro-wormhole-lean-20261219\\render3d\\lamina_3d_comparativa.png",
+    "D:\\antigravity-trabajo\\agujero-negro-wormhole-lean-20261219\\render3d\\galeria_3d_angulos.png"
+  ],
+  "html_exists": true,
+  "html_zero_external_urls": true,
+  "PR3D_pass": true
+}

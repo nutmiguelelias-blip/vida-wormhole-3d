@@ -1,0 +1,7 @@
+# Preserve exact byte-for-byte line endings for Protocolo Fe SHA-256 seals across OSes
+*.md -text
+*.sha256 -text
+*.lean -text
+*.json -text
+*.cpp -text
+*.srt -text
