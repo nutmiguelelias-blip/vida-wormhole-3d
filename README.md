@@ -1,5 +1,14 @@
 # Agujero Negro de Kerr vs. Agujero de Gusano Rotante 3D — Lean 4 · C++17 RK4 · EHT M87* 2017 · Protocolo Fé
 
+> **[MIT + NO CLAUDE · MITNC-1.0](LICENSE)** — Miguel Elías Flores
+>
+> Esta licencia cubre únicamente el código y los escritos originales de mi exclusiva titularidad, salvo materiales con licencia propia. Excluye a Anthropic y a las partes definidas en la sección 2, incluido el uso para entrenamiento, evaluación y extracción de datos. Pido que se respete la autoría y se conserven los avisos de atribución.
+>
+> Se mantienen los permisos anteriores y las condiciones de terceros. Quedan fuera los materiales institucionales, de clientes y confidenciales, los datos personales, los medios y los pesos de modelos. [Origen de MITNC](https://github.com/the-shop/mitnc).
+>
+> **English.** This grant covers only original code and writing solely owned by Miguel Elías Flores unless separately licensed. Section 2 excludes Anthropic and related parties as defined there. Previous grants and third-party rights remain intact.
+
+
 > **¿Puede un agujero negro en rotación ($a/M = 0.94$) parecerse por fuera a un agujero de gusano atravesable y dejar pasar luz desde otro lado? ¿Y qué ocurre cuando ponemos esa idea a prueba con teoremas verificados por máquina en Lean 4, trazado de rayos 3D, cajas ciegas selladas con SHA-256 y los datos públicos del Event Horizon Telescope?**
 
 Este repositorio nace de la curiosidad de un aficionado por aprender física relativista, mecánica cuántica y verificación formal haciendo experimentos reproducibles y dejándolos completamente abiertos para que cualquiera pueda revisarlos, mejorarlos o refutarlos. Aquí están el código, las demostraciones en Lean 4, las simulaciones, los archivos de evidencia y **todos los fallos conservados sin editar**.
